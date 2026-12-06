@@ -1,0 +1,31 @@
+{
+  "question": "Can a size-matched, supervised classical 8-dimensional representation beat a simulated parameterised-quantum-circuit representation of the same size at speaker-independent speech emotion recognition on RAVDESS?",
+  "method": "MFCC+delta mean/std features (numpy/scipy), speaker split (actors 1-18 train, 19-24 test), 8 emotion classes; both representations feed the same speaker-grouped-CV-tuned RBF-SVM.",
+  "dataset": {
+    "name": "RAVDESS speech audio (Actors 01-24)",
+    "source_url": "https://zenodo.org/records/1188976/files/Audio_Speech_Actors_01-24.zip",
+    "n_rows": 1440,
+    "n_train": 1080,
+    "n_test": 360,
+    "same_as_paper": false,
+    "baseline_is_papers_method": false
+  },
+  "metric_name": "macro-F1 on held-out actors",
+  "higher_is_better": true,
+  "baseline": "Standardize -> PCA to 8 -> RY angle encoding -> numpy-simulated 8-qubit circuit (3 fixed random RY/RZ + CNOT-ring layers, random per seed) -> 8 Pauli-Z expectations -> CV-tuned RBF-SVM.",
+  "improved": "Standardize -> LDA (7 dims, the maximum for 8 classes, supervised) -> same CV-tuned RBF-SVM.",
+  "metrics": {
+    "baseline_score": 0.2787406841340968,
+    "baseline_score_std": 0.03536608626163089,
+    "baseline_f1": 0.2787406841340968,
+    "baseline_accuracy": 0.3,
+    "baseline_worst_class_recall": 0.0625,
+    "improved_score": 0.49401935341961356,
+    "improved_score_std": 0.0,
+    "improved_f1": 0.49401935341961356,
+    "improved_accuracy": 0.49166666666666664,
+    "improved_worst_class_recall": 0.2916666666666667,
+    "improvement": 0.21527866928551675
+  },
+  "notes": "Split is by actor (not stratified by class; classes are near-balanced per actor), so the test set has only 6 speakers and estimates are noisy. LDA and SVM are deterministic, so improved std reflects no randomness; baseline varies with the PCA/circuit seed. The quantum circuit is a classical simulation with a random untrained circuit, not the paper's exact architecture. Silent frames are trimmed with a simple energy threshold. Hyper-parameters (C, gamma) tuned only by 6-fold actor-grouped CV on training actors."
+}
