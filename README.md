@@ -24,6 +24,28 @@ python analysis.py
 ## Results
 Results are written to `results.json` (and a chart to `figures/`).
 
+## Results (latest run)
+
+On RAVDESS speaker-independent emotion recognition (8 classes, six held-out actors), a supervised 7-dimensional LDA representation reached macro-F1 0.49, versus 0.28 (SD 0.04) for a simulated quantum-circuit representation with an SVM head, a large but noisy gain.
+
+| Metric | Value |
+|---|---|
+| baseline_score | 0.2787 |
+| baseline_score_std | 0.03537 |
+| baseline_f1 | 0.2787 |
+| baseline_accuracy | 0.3 |
+| baseline_worst_class_recall | 0.0625 |
+| improved_score | 0.494 |
+| improved_score_std | 0 |
+| improved_f1 | 0.494 |
+| improved_accuracy | 0.4917 |
+| improved_worst_class_recall | 0.2917 |
+| improvement | 0.2153 |
+
+Run on 2026-12-06. Full output: [results.json](results.json) · [run.log](run.log)
+
+Notes: Split is by actor (not stratified by class; classes are near-balanced per actor), so the test set has only 6 speakers and estimates are noisy. LDA and SVM are deterministic, so improved std reflects no randomness; baseline varies with the PCA/circuit seed. The quantum circuit is a classical simulation with a random untrained circuit, not the paper's exact architecture. Silent frames are trimmed with a simple energy threshold. Hyper-parameters (C, gamma) tuned only by 6-fold actor-grouped CV on training actors.
+
 ## Reference
 
 This project is motivated by the following paper:
